@@ -8,8 +8,8 @@
 
 <style>
 * {
-  -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
@@ -22,7 +22,6 @@ html, body {
   font-family: 'Comic Sans MS', cursive, sans-serif;
   touch-action: none;
   user-select: none;
-  -webkit-user-select: none;
 }
 
 #wrap {
@@ -37,7 +36,7 @@ canvas {
   border: 4px solid #ff69b4;
   border-radius: 20px;
   background: #fff5fa;
-  box-shadow: 0 0 20px rgba(255,105,180,0.5);
+  box-shadow: 0 0 20px rgba(255,105,180,.5);
 }
 
 #hud {
@@ -58,7 +57,7 @@ canvas {
 #startOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(255, 182, 217, 0.95);
+  background: rgba(255,182,217,.96);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -71,54 +70,194 @@ canvas {
 
 #startOverlay h1 {
   font-size: 32px;
-  margin: 0 0 20px;
+  margin: 0 0 15px;
   text-shadow: 2px 2px 0 #fff;
 }
 
 #startOverlay p {
-  font-size: 18px;
-  margin: 8px 0;
-  text-shadow: 1px 1px 0 #fff;
+  font-size: 17px;
+  margin: 7px 0;
 }
 
-#startBtn {
-  margin-top: 30px;
-  padding: 15px 40px;
+.menuBtn {
+  width: 230px;
+  margin-top: 12px;
+  padding: 13px;
   background: #ff69b4;
   color: white;
-  border: 3px solid #d63384;
-  border-radius: 30px;
-  font-size: 22px;
+  border: 2px solid #d63384;
+  border-radius: 25px;
+  font-size: 18px;
   font-family: inherit;
   font-weight: bold;
   box-shadow: 0 4px 0 #d63384;
   cursor: pointer;
 }
 
-#startBtn:active {
+.menuBtn:active {
   transform: translateY(3px);
   box-shadow: 0 1px 0 #d63384;
 }
 
-/* ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ */
-
-#themeToggle {
+#themeToggle, #musicToggle {
   position: fixed;
   top: 12px;
-  right: 12px;
   z-index: 200;
-  padding: 10px 14px;
+  padding: 9px 12px;
   border: 2px solid #d63384;
   border-radius: 25px;
   background: #fff5fa;
   color: #d63384;
   font-family: inherit;
   font-weight: bold;
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
 }
 
-/* ТЁМНАЯ ТЕМА */
+#themeToggle { right: 12px; }
+#musicToggle { left: 12px; }
+
+/* ГАРДЕРОБ */
+
+#wardrobe {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  background: rgba(80,30,65,.48);
+  backdrop-filter: blur(7px);
+}
+
+.wardrobeWindow {
+  width: min(440px, 100%);
+  max-height: 94dvh;
+  overflow-y: auto;
+  background: #fff6fb;
+  border: 3px solid #ff9acb;
+  border-radius: 28px;
+  padding: 17px;
+  box-shadow: 0 12px 40px rgba(150,40,100,.25);
+  color: #a52c6a;
+  touch-action: pan-y;
+}
+
+.wardrobeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.wardrobeHeader h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.closeWardrobe {
+  border: none;
+  background: #ffe0ef;
+  color: #bd4382;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.previewArea {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  background: linear-gradient(145deg,#ffe4f1,#fff2f8);
+  border: 2px solid #ffd0e5;
+  border-radius: 22px;
+  padding: 10px;
+  margin-bottom: 14px;
+}
+
+#previewCanvas {
+  width: 145px;
+  height: 145px;
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.previewText {
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  max-width: 120px;
+}
+
+.sectionTitle {
+  font-size: 14px;
+  font-weight: bold;
+  margin: 14px 0 7px;
+  color: #c34a88;
+}
+
+.optionsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.optionBox {
+  background: #fff;
+  border: 1px solid #f6c2dc;
+  border-radius: 14px;
+  padding: 8px;
+}
+
+.optionBox label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 5px;
+  color: #a84c7c;
+}
+
+.optionBox select {
+  width: 100%;
+  border: 1px solid #f0b3d2;
+  border-radius: 10px;
+  background: #fff7fb;
+  padding: 8px 5px;
+  color: #943d6d;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.wardrobeActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.wardrobeActions button {
+  padding: 11px 6px;
+  border: none;
+  border-radius: 15px;
+  background: #ffe0ef;
+  color: #a52c6a;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.wardrobeActions .saveLook {
+  background: #ff69b4;
+  color: white;
+  box-shadow: 0 3px 0 #d63384;
+}
 
 body.dark {
   background: #171020;
@@ -127,7 +266,7 @@ body.dark {
 body.dark canvas {
   background: #24182f;
   border-color: #bd65ff;
-  box-shadow: 0 0 25px rgba(189,101,255,0.4);
+  box-shadow: 0 0 25px rgba(189,101,255,.4);
 }
 
 body.dark #hud {
@@ -135,14 +274,15 @@ body.dark #hud {
   text-shadow: 1px 1px 3px #000;
 }
 
-body.dark #themeToggle {
+body.dark #themeToggle,
+body.dark #musicToggle {
   background: #30213d;
   color: #ffc0f0;
   border-color: #bd65ff;
 }
 
 body.dark #startOverlay {
-  background: rgba(30,18,43,0.97);
+  background: rgba(30,18,43,.97);
   color: #ff9de2;
 }
 
@@ -151,23 +291,197 @@ body.dark #startOverlay p {
   text-shadow: 1px 1px 3px #000;
 }
 
-body.dark #startBtn {
+body.dark .menuBtn {
   background: #a64bd6;
   border-color: #7132a0;
   box-shadow: 0 4px 0 #7132a0;
+}
+
+body.dark .wardrobeWindow {
+  background: #291d35;
+  border-color: #a64bd6;
+  color: #ffc0ed;
+}
+
+body.dark .previewArea {
+  background: linear-gradient(145deg,#38233f,#251a30);
+  border-color: #75447f;
+}
+
+body.dark .optionBox {
+  background: #392744;
+  border-color: #75447f;
+}
+
+body.dark .optionBox label,
+body.dark .sectionTitle {
+  color: #f0a8df;
+}
+
+body.dark .optionBox select {
+  background: #24182f;
+  color: #ffd5f1;
+  border-color: #75447f;
+}
+
+body.dark .wardrobeActions button {
+  background: #4a3158;
+  color: #ffd5f1;
+}
+
+body.dark .wardrobeActions .saveLook {
+  background: #a64bd6;
+  color: white;
 }
 </style>
 </head>
 
 <body>
 
+<button id="musicToggle">🔊 Музыка</button>
 <button id="themeToggle">🌙 Тёмная тема</button>
 
 <div id="startOverlay">
   <h1>🎀 Hello Kitty Jump 🎀</h1>
   <p>👆 Тапай слева или справа</p>
   <p id="menuRecord">🏆 Рекорд: 0</p>
-  <button id="startBtn">Играть 🎵</button>
+  <button class="menuBtn" id="startBtn">Играть 🎀</button>
+  <button class="menuBtn" id="wardrobeBtn">👗 Гардероб</button>
+</div>
+
+<div id="wardrobe">
+  <div class="wardrobeWindow">
+    <div class="wardrobeHeader">
+      <h2>🎀 Гардероб Китти</h2>
+      <button class="closeWardrobe" id="closeWardrobe">×</button>
+    </div>
+
+    <div class="previewArea">
+      <canvas id="previewCanvas" width="200" height="200"></canvas>
+      <div class="previewText">
+        <div style="font-size:30px">💗</div>
+        Твой образ будет сразу отображаться здесь!
+      </div>
+    </div>
+
+    <div class="sectionTitle">🐱 ВНЕШНОСТЬ</div>
+    <div class="optionsGrid">
+      <div class="optionBox">
+        <label>Цвет Китти</label>
+        <select id="bodyColor">
+          <option value="#ffffff">Белый</option>
+          <option value="#ffe0ec">Розовый</option>
+          <option value="#dce8f4">Серебристый</option>
+          <option value="#c9eaff">Голубой</option>
+          <option value="#d9c5ff">Лавандовый</option>
+          <option value="#c5c5ce">Серый</option>
+          <option value="#34313c">Чёрный</option>
+          <option value="#f2dfc5">Кремовый</option>
+        </select>
+      </div>
+
+      <div class="optionBox">
+        <label>Причёска</label>
+        <select id="hairStyle">
+          <option value="none">Без волос</option>
+          <option value="bangs">Чёлка</option>
+          <option value="bob">Каре</option>
+          <option value="long">Длинные</option>
+          <option value="ponytails">Хвостики</option>
+          <option value="curly">Кудри</option>
+        </select>
+      </div>
+
+      <div class="optionBox">
+        <label>Цвет волос</label>
+        <select id="hairColor">
+          <option value="#28202b">Чёрный</option>
+          <option value="#ffffff">Белый</option>
+          <option value="#70452f">Коричневый</option>
+          <option value="#f5d58b">Блонд</option>
+          <option value="#ff83c4">Розовый</option>
+          <option value="#a56be8">Фиолетовый</option>
+          <option value="#528fe8">Синий</option>
+          <option value="#68b77b">Зелёный</option>
+          <option value="#c84c65">Красный</option>
+          <option value="#92929e">Серый</option>
+        </select>
+      </div>
+
+      <div class="optionBox">
+        <label>Бантик</label>
+        <select id="bowColor">
+          <option value="#ff69b4">Розовый</option>
+          <option value="#d63384">Малиновый</option>
+          <option value="#ffffff">Белый</option>
+          <option value="#b99aff">Лавандовый</option>
+          <option value="#8bcaff">Голубой</option>
+          <option value="#29232f">Чёрный</option>
+          <option value="none">Без бантика</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sectionTitle">👗 ОДЕЖДА</div>
+    <div class="optionsGrid">
+      <div class="optionBox">
+        <label>Наряд</label>
+        <select id="outfit">
+          <option value="none">Без одежды</option>
+          <option value="dress">Платье</option>
+          <option value="hoodie">Худи</option>
+          <option value="shirt">Футболка</option>
+          <option value="overalls">Комбинезон</option>
+          <option value="goth">Готический образ</option>
+          <option value="uniform">Школьная форма</option>
+        </select>
+      </div>
+
+      <div class="optionBox">
+        <label>Цвет одежды</label>
+        <select id="outfitColor">
+          <option value="#ff83bd">Розовый</option>
+          <option value="#29232f">Чёрный</option>
+          <option value="#ffffff">Белый</option>
+          <option value="#aa82ed">Фиолетовый</option>
+          <option value="#8bcaff">Голубой</option>
+          <option value="#a76b4e">Коричневый</option>
+          <option value="#d94e70">Красный</option>
+          <option value="#a8a8b8">Серый</option>
+          <option value="#78bd91">Зелёный</option>
+        </select>
+      </div>
+
+      <div class="optionBox">
+        <label>Аксессуар</label>
+        <select id="accessory">
+          <option value="none">Без аксессуара</option>
+          <option value="crown">Корона</option>
+          <option value="glasses">Очки</option>
+          <option value="flower">Цветок</option>
+          <option value="heart">Сердечко</option>
+        </select>
+      </div>
+
+      <div class="optionBox">
+        <label>Цвет глаз</label>
+        <select id="eyeColor">
+          <option value="#25212a">Чёрный</option>
+          <option value="#528fe8">Голубой</option>
+          <option value="#7cbd80">Зелёный</option>
+          <option value="#9b6bd1">Фиолетовый</option>
+          <option value="#79513c">Карий</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="wardrobeActions">
+      <button id="randomLook">🎲 Случайный образ</button>
+      <button id="resetLook">↩ Сбросить</button>
+      <button id="cancelLook">Назад</button>
+      <button class="saveLook" id="saveLook">Сохранить 💗</button>
+    </div>
+  </div>
 </div>
 
 <div id="wrap">
@@ -183,7 +497,12 @@ const hud = document.getElementById('hud');
 const startOverlay = document.getElementById('startOverlay');
 const startBtn = document.getElementById('startBtn');
 const themeToggle = document.getElementById('themeToggle');
+const musicToggle = document.getElementById('musicToggle');
 const menuRecord = document.getElementById('menuRecord');
+
+const wardrobe = document.getElementById('wardrobe');
+const previewCanvas = document.getElementById('previewCanvas');
+const previewCtx = previewCanvas.getContext('2d');
 
 const W = 400;
 const H = 600;
@@ -202,7 +521,6 @@ function saveRecord() {
     bestScore = score;
     localStorage.setItem('kittyBestScore', bestScore);
   }
-
   updateRecordDisplay();
 }
 
@@ -218,59 +536,18 @@ themeToggle.addEventListener('click', () => {
     : '🌙 Тёмная тема';
 });
 
-// ============ АДАПТИВНЫЙ CANVAS ============
-
-function resize() {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-
-  const ratio = W / H;
-
-  let cssW, cssH;
-
-  if (vw / vh < ratio) {
-    cssW = vw * 0.95;
-    cssH = cssW / ratio;
-  } else {
-    cssH = vh * 0.95;
-    cssW = cssH * ratio;
-  }
-
-  const dpr = window.devicePixelRatio || 1;
-
-  canvas.width = Math.round(cssW * dpr);
-  canvas.height = Math.round(cssH * dpr);
-
-  canvas.style.width = cssW + 'px';
-  canvas.style.height = cssH + 'px';
-
-  const scaleX = cssW / W;
-  const scaleY = cssH / H;
-
-  ctx.setTransform(
-    dpr * scaleX, 0,
-    0, dpr * scaleY,
-    0, 0
-  );
-
-  ctx.imageSmoothingEnabled = true;
-}
-
-window.addEventListener('resize', resize);
-
-window.addEventListener('orientationchange', () => {
-  setTimeout(resize, 100);
-});
-
 // ============ МУЗЫКА ============
 
 let audioCtx = null;
 let musicPlaying = false;
 let musicTimer = null;
 
+let musicEnabled =
+  localStorage.getItem('kittyMusicEnabled') !== 'false';
+
 const melody = [
   523.25, 523.25, 783.99, 783.99,
-  880.00, 880.00, 783.99, 698.46,
+  880, 880, 783.99, 698.46,
   698.46, 659.25, 659.25, 587.33,
   587.33, 523.25, 783.99, 783.99,
   698.46, 698.46, 659.25, 659.25, 587.33
@@ -279,8 +556,23 @@ const melody = [
 let melodyIndex = 0;
 let melodyNextTime = 0;
 
+function updateMusicButton() {
+  musicToggle.textContent = musicEnabled
+    ? '🔊 Музыка'
+    : '🔇 Музыка';
+}
+
+function stopMusic() {
+  musicPlaying = false;
+
+  if (musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+}
+
 function startMusic() {
-  if (musicPlaying) return;
+  if (!musicEnabled || musicPlaying) return;
 
   if (!audioCtx) {
     audioCtx = new (
@@ -297,12 +589,28 @@ function startMusic() {
   melodyNextTime = audioCtx.currentTime + 0.1;
 
   musicTimer = setInterval(scheduleMelody, 100);
-
   scheduleMelody();
 }
 
+musicToggle.addEventListener('click', () => {
+  musicEnabled = !musicEnabled;
+
+  localStorage.setItem(
+    'kittyMusicEnabled',
+    String(musicEnabled)
+  );
+
+  updateMusicButton();
+
+  if (musicEnabled) {
+    startMusic();
+  } else {
+    stopMusic();
+  }
+});
+
 function scheduleMelody() {
-  if (!musicPlaying) return;
+  if (!musicPlaying || !audioCtx) return;
 
   const now = audioCtx.currentTime;
 
@@ -316,12 +624,10 @@ function scheduleMelody() {
     osc.frequency.value = freq;
 
     gain.gain.setValueAtTime(0, melodyNextTime);
-
     gain.gain.linearRampToValueAtTime(
       0.08,
       melodyNextTime + 0.01
     );
-
     gain.gain.exponentialRampToValueAtTime(
       0.001,
       melodyNextTime + 0.6
@@ -347,20 +653,11 @@ function playJumpSound() {
   const gain = audioCtx.createGain();
 
   osc.type = 'triangle';
-
   osc.frequency.setValueAtTime(700, now);
-
-  osc.frequency.exponentialRampToValueAtTime(
-    1100,
-    now + 0.08
-  );
+  osc.frequency.exponentialRampToValueAtTime(1100, now + 0.08);
 
   gain.gain.setValueAtTime(0.06, now);
-
-  gain.gain.exponentialRampToValueAtTime(
-    0.001,
-    now + 0.1
-  );
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
 
   osc.connect(gain);
   gain.connect(audioCtx.destination);
@@ -369,158 +666,615 @@ function playJumpSound() {
   osc.stop(now + 0.12);
 }
 
-// ============ РИСОВАНИЕ KITTY ============
+// ============ ОБРАЗ KITTY ============
 
-function drawKitty(x, y, w, h) {
-  ctx.save();
-  ctx.translate(x, y);
+const defaultLook = {
+  bodyColor: '#ffffff',
+  hairStyle: 'none',
+  hairColor: '#28202b',
+  bowColor: '#ff69b4',
+  outfit: 'none',
+  outfitColor: '#ff83bd',
+  accessory: 'none',
+  eyeColor: '#25212a'
+};
 
-  ctx.fillStyle = '#fff';
-  ctx.strokeStyle = '#333';
-  ctx.lineWidth = 2;
+let look = { ...defaultLook };
 
-  ctx.beginPath();
-  ctx.ellipse(
-    w/2, h/2,
-    w/2, h/2,
-    0, 0, Math.PI*2
-  );
-  ctx.fill();
-  ctx.stroke();
+try {
+  const savedLook = JSON.parse(localStorage.getItem('kittyLook'));
+  if (savedLook) look = { ...defaultLook, ...savedLook };
+} catch (e) {}
 
-  // Ушки
+function getLookFromInputs() {
+  return {
+    bodyColor: document.getElementById('bodyColor').value,
+    hairStyle: document.getElementById('hairStyle').value,
+    hairColor: document.getElementById('hairColor').value,
+    bowColor: document.getElementById('bowColor').value,
+    outfit: document.getElementById('outfit').value,
+    outfitColor: document.getElementById('outfitColor').value,
+    accessory: document.getElementById('accessory').value,
+    eyeColor: document.getElementById('eyeColor').value
+  };
+}
 
-  ctx.beginPath();
-  ctx.moveTo(w*0.15, h*0.3);
-  ctx.lineTo(w*0.05, h*0.02);
-  ctx.lineTo(w*0.35, h*0.15);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
+function putLookIntoInputs(style) {
+  Object.keys(defaultLook).forEach(key => {
+    const el = document.getElementById(key);
+    if (el) el.value = style[key] || defaultLook[key];
+  });
+}
 
-  ctx.beginPath();
-  ctx.moveTo(w*0.85, h*0.3);
-  ctx.lineTo(w*0.95, h*0.02);
-  ctx.lineTo(w*0.65, h*0.15);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
+function drawKitty(target, x, y, w, h, style = look) {
+  target.save();
+  target.translate(x, y);
 
-  // Бантик
+  const fill = style.bodyColor || '#fff';
+  const hair = style.hairColor || '#28202b';
+  const clothes = style.outfitColor || '#ff83bd';
 
-  ctx.fillStyle = '#ff69b4';
+  target.lineJoin = 'round';
+  target.lineCap = 'round';
 
-  ctx.beginPath();
-  ctx.ellipse(
-    w*0.18, h*0.18,
-    w*0.09, h*0.06,
-    -0.5, 0, Math.PI*2
-  );
-  ctx.fill();
+  // ХВОСТИКИ И ДЛИННЫЕ ВОЛОСЫ ЗА ГОЛОВОЙ
 
-  ctx.beginPath();
-  ctx.ellipse(
-    w*0.30, h*0.18,
-    w*0.09, h*0.06,
-    0.5, 0, Math.PI*2
-  );
-  ctx.fill();
+  if (style.hairStyle === 'long') {
+    target.fillStyle = hair;
+    target.strokeStyle = '#333';
+    target.lineWidth = 1.3;
 
-  ctx.fillStyle = '#ffd700';
+    target.beginPath();
+    target.ellipse(w*.08,h*.42,w*.11,h*.31,-.15,0,Math.PI*2);
+    target.fill();
+    target.stroke();
 
-  ctx.beginPath();
-  ctx.arc(w*0.24, h*0.18, w*0.035, 0, Math.PI*2);
-  ctx.fill();
+    target.beginPath();
+    target.ellipse(w*.92,h*.42,w*.11,h*.31,.15,0,Math.PI*2);
+    target.fill();
+    target.stroke();
+  }
 
-  // Глазки
+  if (style.hairStyle === 'ponytails') {
+    target.fillStyle = hair;
+    target.strokeStyle = '#333';
+    target.lineWidth = 1.3;
 
-  ctx.fillStyle = '#000';
+    target.beginPath();
+    target.ellipse(w*.05,h*.25,w*.13,h*.11,-.5,0,Math.PI*2);
+    target.fill();
+    target.stroke();
 
-  ctx.beginPath();
-  ctx.arc(w*0.35, h*0.5, w*0.06, 0, Math.PI*2);
-  ctx.fill();
+    target.beginPath();
+    target.ellipse(w*.95,h*.25,w*.13,h*.11,.5,0,Math.PI*2);
+    target.fill();
+    target.stroke();
+  }
 
-  ctx.beginPath();
-  ctx.arc(w*0.65, h*0.5, w*0.06, 0, Math.PI*2);
-  ctx.fill();
+  // ТЕЛО И НОЖКИ
 
-  // Носик
+  target.fillStyle = fill;
+  target.strokeStyle = '#333';
+  target.lineWidth = 1.6;
 
-  ctx.fillStyle = '#ffcc00';
+  target.beginPath();
+  target.ellipse(w*.5,h*.79,w*.22,h*.19,0,0,Math.PI*2);
+  target.fill();
+  target.stroke();
 
-  ctx.beginPath();
-  ctx.ellipse(
-    w*0.5, h*0.62,
-    w*0.06, h*0.045,
-    0, 0, Math.PI*2
-  );
-  ctx.fill();
+  // Лапки
 
-  ctx.strokeStyle = '#cc9900';
-  ctx.stroke();
+  target.beginPath();
+  target.ellipse(w*.27,h*.83,w*.12,h*.07,-.4,0,Math.PI*2);
+  target.fill();
+  target.stroke();
 
-  // Усы
+  target.beginPath();
+  target.ellipse(w*.73,h*.83,w*.12,h*.07,.4,0,Math.PI*2);
+  target.fill();
+  target.stroke();
 
-  ctx.strokeStyle = '#333';
-  ctx.lineWidth = 1.5;
+  // Голова
+
+  target.beginPath();
+  target.ellipse(w*.5,h*.36,w*.46,h*.35,0,0,Math.PI*2);
+  target.fill();
+  target.stroke();
+
+  // Уши
+
+  target.beginPath();
+  target.moveTo(w*.12,h*.23);
+  target.lineTo(w*.06,h*.015);
+  target.lineTo(w*.36,h*.12);
+  target.closePath();
+  target.fill();
+  target.stroke();
+
+  target.beginPath();
+  target.moveTo(w*.88,h*.23);
+  target.lineTo(w*.94,h*.015);
+  target.lineTo(w*.64,h*.12);
+  target.closePath();
+  target.fill();
+  target.stroke();
+
+  // Внутренняя часть ушей
+
+  target.fillStyle = '#ffc4df';
+  target.beginPath();
+  target.moveTo(w*.15,h*.18);
+  target.lineTo(w*.11,h*.065);
+  target.lineTo(w*.29,h*.13);
+  target.closePath();
+  target.fill();
+
+  target.beginPath();
+  target.moveTo(w*.85,h*.18);
+  target.lineTo(w*.89,h*.065);
+  target.lineTo(w*.71,h*.13);
+  target.closePath();
+  target.fill();
+
+  // ВОЛОСЫ НА ГОЛОВЕ
+
+  if (style.hairStyle !== 'none') {
+    target.fillStyle = hair;
+    target.strokeStyle = '#30212c';
+    target.lineWidth = 1.2;
+
+    if (style.hairStyle === 'bangs' ||
+        style.hairStyle === 'bob' ||
+        style.hairStyle === 'long') {
+      target.beginPath();
+      target.moveTo(w*.13,h*.29);
+      target.quadraticCurveTo(w*.18,h*.03,w*.5,h*.06);
+      target.quadraticCurveTo(w*.84,h*.02,w*.88,h*.28);
+      target.quadraticCurveTo(w*.65,h*.19,w*.5,h*.24);
+      target.quadraticCurveTo(w*.32,h*.18,w*.13,h*.29);
+      target.closePath();
+      target.fill();
+      target.stroke();
+    }
+
+    if (style.hairStyle === 'bangs') {
+      target.beginPath();
+      target.moveTo(w*.27,h*.18);
+      target.quadraticCurveTo(w*.36,h*.31,w*.45,h*.23);
+      target.quadraticCurveTo(w*.52,h*.34,w*.59,h*.23);
+      target.quadraticCurveTo(w*.69,h*.29,w*.74,h*.17);
+      target.lineTo(w*.69,h*.15);
+      target.quadraticCurveTo(w*.5,h*.18,w*.27,h*.15);
+      target.closePath();
+      target.fill();
+      target.stroke();
+    }
+
+    if (style.hairStyle === 'bob') {
+      target.beginPath();
+      target.moveTo(w*.16,h*.23);
+      target.quadraticCurveTo(w*.02,h*.52,w*.22,h*.62);
+      target.lineTo(w*.31,h*.56);
+      target.lineTo(w*.3,h*.28);
+      target.closePath();
+      target.fill();
+      target.stroke();
+
+      target.beginPath();
+      target.moveTo(w*.84,h*.23);
+      target.quadraticCurveTo(w*.98,h*.52,w*.78,h*.62);
+      target.lineTo(w*.69,h*.56);
+      target.lineTo(w*.7,h*.28);
+      target.closePath();
+      target.fill();
+      target.stroke();
+    }
+
+    if (style.hairStyle === 'curly') {
+      for (let i=0;i<7;i++) {
+        const hx = w*(.19 + i*.103);
+        target.beginPath();
+        target.arc(hx,h*.12, w*.09,0,Math.PI*2);
+        target.fill();
+        target.stroke();
+      }
+    }
+  }
+
+  // ОДЕЖДА: ПО ФОРМЕ МАЛЕНЬКОГО ТЕЛА
+
+  if (style.outfit !== 'none') {
+    target.save();
+    target.strokeStyle = '#49303f';
+    target.lineWidth = 1.2;
+    target.fillStyle = clothes;
+
+    // Рукава и основа
+
+    if (style.outfit === 'hoodie' ||
+        style.outfit === 'shirt' ||
+        style.outfit === 'goth' ||
+        style.outfit === 'uniform') {
+
+      target.beginPath();
+      target.ellipse(w*.5,h*.77,w*.25,h*.17,0,0,Math.PI*2);
+      target.fill();
+      target.stroke();
+
+      target.beginPath();
+      target.ellipse(w*.25,h*.76,w*.10,h*.10,-.5,0,Math.PI*2);
+      target.fill();
+      target.stroke();
+
+      target.beginPath();
+      target.ellipse(w*.75,h*.76,w*.10,h*.10,.5,0,Math.PI*2);
+      target.fill();
+      target.stroke();
+    }
+
+    if (style.outfit === 'dress') {
+      target.beginPath();
+      target.moveTo(w*.34,h*.65);
+      target.quadraticCurveTo(w*.5,h*.59,w*.66,h*.65);
+      target.lineTo(w*.83,h*.91);
+      target.quadraticCurveTo(w*.5,h*1.02,w*.17,h*.91);
+      target.closePath();
+      target.fill();
+      target.stroke();
+
+      target.beginPath();
+      target.moveTo(w*.34,h*.66);
+      target.lineTo(w*.66,h*.66);
+      target.stroke();
+    }
+
+    if (style.outfit === 'hoodie') {
+      target.fillStyle = '#e9c4df';
+      target.beginPath();
+      target.arc(w*.5,h*.65,w*.09,Math.PI,0);
+      target.stroke();
+
+      target.fillStyle = '#fff';
+      target.beginPath();
+      target.arc(w*.5,h*.75,w*.025,0,Math.PI*2);
+      target.fill();
+
+      target.strokeStyle = '#fff';
+      target.beginPath();
+      target.moveTo(w*.46,h*.69);
+      target.lineTo(w*.45,h*.76);
+      target.moveTo(w*.54,h*.69);
+      target.lineTo(w*.55,h*.76);
+      target.stroke();
+    }
+
+    if (style.outfit === 'shirt') {
+      target.fillStyle = '#fff';
+      target.beginPath();
+      target.moveTo(w*.43,h*.64);
+      target.lineTo(w*.5,h*.72);
+      target.lineTo(w*.57,h*.64);
+      target.stroke();
+    }
+
+    if (style.outfit === 'overalls') {
+      target.fillStyle = clothes;
+
+      target.beginPath();
+      target.roundRect(w*.29,h*.69,w*.42,h*.24,5);
+      target.fill();
+      target.stroke();
+
+      target.beginPath();
+      target.moveTo(w*.36,h*.69);
+      target.lineTo(w*.35,h*.62);
+      target.lineTo(w*.46,h*.62);
+      target.lineTo(w*.47,h*.7);
+      target.moveTo(w*.64,h*.69);
+      target.lineTo(w*.65,h*.62);
+      target.lineTo(w*.54,h*.62);
+      target.lineTo(w*.53,h*.7);
+      target.stroke();
+
+      target.fillStyle = '#ffe08a';
+      target.beginPath();
+      target.arc(w*.5,h*.77,w*.025,0,Math.PI*2);
+      target.fill();
+    }
+
+    if (style.outfit === 'goth') {
+      target.fillStyle = '#d9c3e8';
+      target.beginPath();
+      target.moveTo(w*.38,h*.65);
+      target.lineTo(w*.5,h*.72);
+      target.lineTo(w*.62,h*.65);
+      target.stroke();
+
+      target.strokeStyle = '#fff';
+      target.beginPath();
+      target.moveTo(w*.5,h*.73);
+      target.lineTo(w*.5,h*.91);
+      target.stroke();
+    }
+
+    if (style.outfit === 'uniform') {
+      target.fillStyle = '#fff';
+      target.beginPath();
+      target.moveTo(w*.38,h*.64);
+      target.lineTo(w*.5,h*.72);
+      target.lineTo(w*.62,h*.64);
+      target.closePath();
+      target.fill();
+      target.stroke();
+
+      target.fillStyle = '#d94e70';
+      target.beginPath();
+      target.moveTo(w*.5,h*.7);
+      target.lineTo(w*.45,h*.77);
+      target.lineTo(w*.5,h*.89);
+      target.lineTo(w*.55,h*.77);
+      target.closePath();
+      target.fill();
+    }
+
+    target.restore();
+  }
+
+  // ГЛАЗА
+
+  target.fillStyle = style.eyeColor || '#25212a';
+
+  target.beginPath();
+  target.ellipse(w*.35,h*.36,w*.045,h*.075,0,0,Math.PI*2);
+  target.fill();
+
+  target.beginPath();
+  target.ellipse(w*.65,h*.36,w*.045,h*.075,0,0,Math.PI*2);
+  target.fill();
+
+  // НОС
+
+  target.fillStyle = '#ffcc55';
+  target.strokeStyle = '#c99a38';
+
+  target.beginPath();
+  target.ellipse(w*.5,h*.47,w*.055,h*.04,0,0,Math.PI*2);
+  target.fill();
+  target.stroke();
+
+  // УСЫ
+
+  target.strokeStyle = '#444';
+  target.lineWidth = 1;
 
   [
-    [0.2,0.55,0.05,0.52],
-    [0.2,0.65,0.05,0.68],
-    [0.8,0.55,0.95,0.52],
-    [0.8,0.65,0.95,0.68]
+    [.19,.43,.04,.40],
+    [.19,.49,.04,.51],
+    [.81,.43,.96,.40],
+    [.81,.49,.96,.51]
   ].forEach(([x1,y1,x2,y2]) => {
-    ctx.beginPath();
-    ctx.moveTo(w*x1, h*y1);
-    ctx.lineTo(w*x2, h*y2);
-    ctx.stroke();
+    target.beginPath();
+    target.moveTo(w*x1,h*y1);
+    target.lineTo(w*x2,h*y2);
+    target.stroke();
   });
 
-  ctx.restore();
+  // БАНТИК
+
+  if (style.bowColor !== 'none') {
+    target.fillStyle = style.bowColor;
+    target.strokeStyle = '#a64b78';
+    target.lineWidth = 1;
+
+    target.beginPath();
+    target.ellipse(w*.18,h*.16,w*.105,h*.075,-.45,0,Math.PI*2);
+    target.fill();
+    target.stroke();
+
+    target.beginPath();
+    target.ellipse(w*.32,h*.16,w*.105,h*.075,.45,0,Math.PI*2);
+    target.fill();
+    target.stroke();
+
+    target.fillStyle = '#ffe18a';
+    target.beginPath();
+    target.arc(w*.25,h*.16,w*.045,0,Math.PI*2);
+    target.fill();
+  }
+
+  // АКСЕССУАРЫ
+
+  if (style.accessory === 'crown') {
+    target.fillStyle = '#ffd95e';
+    target.strokeStyle = '#b78b2b';
+
+    target.beginPath();
+    target.moveTo(w*.35,h*.07);
+    target.lineTo(w*.38,h*-.06);
+    target.lineTo(w*.48,h*.02);
+    target.lineTo(w*.55,h*-.06);
+    target.lineTo(w*.65,h*.07);
+    target.closePath();
+    target.fill();
+    target.stroke();
+  }
+
+  if (style.accessory === 'glasses') {
+    target.strokeStyle = '#493344';
+    target.lineWidth = 1.8;
+
+    target.beginPath();
+    target.arc(w*.35,h*.36,w*.105,0,Math.PI*2);
+    target.arc(w*.65,h*.36,w*.105,0,Math.PI*2);
+    target.moveTo(w*.455,h*.36);
+    target.lineTo(w*.545,h*.36);
+    target.stroke();
+  }
+
+  if (style.accessory === 'flower') {
+    target.fillStyle = '#ff83bd';
+    for (let i=0;i<5;i++) {
+      const a = i*Math.PI*2/5;
+      target.beginPath();
+      target.arc(
+        w*.83+Math.cos(a)*w*.06,
+        h*.13+Math.sin(a)*h*.06,
+        w*.045,0,Math.PI*2
+      );
+      target.fill();
+    }
+    target.fillStyle = '#ffd65e';
+    target.beginPath();
+    target.arc(w*.83,h*.13,w*.035,0,Math.PI*2);
+    target.fill();
+  }
+
+  if (style.accessory === 'heart') {
+    target.fillStyle = '#ff5c9b';
+    target.font = `${w*.22}px serif`;
+    target.textAlign = 'center';
+    target.fillText('♥',w*.83,h*.23);
+  }
+
+  target.restore();
 }
+
+// ============ ГАРДЕРОБ ============
+
+const inputIds = Object.keys(defaultLook);
+
+function previewLook() {
+  const draft = getLookFromInputs();
+
+  previewCtx.clearRect(0,0,200,200);
+
+  drawKitty(
+    previewCtx,
+    45, 28, 110, 145,
+    draft
+  );
+}
+
+inputIds.forEach(id => {
+  document.getElementById(id).addEventListener('change', previewLook);
+});
+
+function openWardrobe() {
+  putLookIntoInputs(look);
+  previewLook();
+  wardrobe.style.display = 'flex';
+}
+
+function closeWardrobe() {
+  wardrobe.style.display = 'none';
+}
+
+document.getElementById('wardrobeBtn').addEventListener('click', openWardrobe);
+document.getElementById('closeWardrobe').addEventListener('click', closeWardrobe);
+document.getElementById('cancelLook').addEventListener('click', closeWardrobe);
+
+document.getElementById('saveLook').addEventListener('click', () => {
+  look = getLookFromInputs();
+  localStorage.setItem('kittyLook', JSON.stringify(look));
+  closeWardrobe();
+});
+
+document.getElementById('resetLook').addEventListener('click', () => {
+  putLookIntoInputs(defaultLook);
+  previewLook();
+});
+
+document.getElementById('randomLook').addEventListener('click', () => {
+  const choices = {
+    bodyColor: ['#ffffff','#ffe0ec','#dce8f4','#d9c5ff'],
+    hairStyle: ['none','bangs','bob','long','ponytails','curly'],
+    hairColor: ['#28202b','#70452f','#f5d58b','#ff83c4','#a56be8','#528fe8'],
+    bowColor: ['#ff69b4','#d63384','#ffffff','#b99aff','#8bcaff','#29232f'],
+    outfit: ['none','dress','hoodie','shirt','overalls','goth','uniform'],
+    outfitColor: ['#ff83bd','#29232f','#ffffff','#aa82ed','#8bcaff','#d94e70'],
+    accessory: ['none','crown','glasses','flower','heart'],
+    eyeColor: ['#25212a','#528fe8','#7cbd80','#9b6bd1','#79513c']
+  };
+
+  const random = {};
+
+  Object.keys(choices).forEach(key => {
+    const arr = choices[key];
+    random[key] = arr[Math.floor(Math.random()*arr.length)];
+  });
+
+  putLookIntoInputs(random);
+  previewLook();
+});
+
+// ============ АДАПТИВНЫЙ CANVAS ============
+
+function resize() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const ratio = W/H;
+
+  let cssW, cssH;
+
+  if (vw/vh < ratio) {
+    cssW = vw*.95;
+    cssH = cssW/ratio;
+  } else {
+    cssH = vh*.95;
+    cssW = cssH*ratio;
+  }
+
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = Math.round(cssW*dpr);
+  canvas.height = Math.round(cssH*dpr);
+
+  canvas.style.width = cssW+'px';
+  canvas.style.height = cssH+'px';
+
+  ctx.setTransform(
+    dpr*cssW/W,0,
+    0,dpr*cssH/H,
+    0,0
+  );
+
+  ctx.imageSmoothingEnabled = true;
+}
+
+window.addEventListener('resize',resize);
+window.addEventListener('orientationchange',() => {
+  setTimeout(resize,100);
+});
 
 // ============ ПЛАТФОРМЫ-БАНТИКИ ============
 
 function drawBowPlatform(p) {
-  const cx = p.x + p.w/2;
-  const cy = p.y - cameraY;
+  const cx = p.x+p.w/2;
+  const cy = p.y-cameraY;
 
-  if (cy < -50 || cy > H + 50) return;
+  if (cy < -50 || cy > H+50) return;
 
   ctx.save();
-  ctx.translate(cx, cy);
+  ctx.translate(cx,cy);
 
   ctx.fillStyle = '#ff8fc7';
-
-  ctx.beginPath();
-  ctx.ellipse(
-    -p.w*0.18, 0,
-    p.w*0.22, p.h*0.45,
-    0, 0, Math.PI*2
-  );
-  ctx.fill();
-
   ctx.strokeStyle = '#d63384';
   ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.ellipse(-p.w*.18,0,p.w*.22,p.h*.45,0,0,Math.PI*2);
+  ctx.fill();
   ctx.stroke();
 
   ctx.beginPath();
-  ctx.ellipse(
-    p.w*0.18, 0,
-    p.w*0.22, p.h*0.45,
-    0, 0, Math.PI*2
-  );
+  ctx.ellipse(p.w*.18,0,p.w*.22,p.h*.45,0,0,Math.PI*2);
   ctx.fill();
   ctx.stroke();
 
   ctx.fillStyle = '#ffd700';
-
   ctx.beginPath();
-  ctx.arc(0, 0, p.w*0.08, 0, Math.PI*2);
+  ctx.arc(0,0,p.w*.08,0,Math.PI*2);
   ctx.fill();
-
-  ctx.strokeStyle = '#cc9900';
-  ctx.stroke();
 
   ctx.restore();
 }
@@ -528,21 +1282,16 @@ function drawBowPlatform(p) {
 // ============ ФОН ============
 
 function drawBackground() {
-  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.fillStyle = 'rgba(255,255,255,.5)';
 
-  for (let i = 0; i < 5; i++) {
-    const bx =
-      (i * 110 + score * 0.2) % (W + 100) - 50;
-
-    const by =
-      (i * 150 + cameraY * 0.4) % (H + 100) - 50;
+  for (let i=0;i<5;i++) {
+    const bx = (i*110+score*.2)%(W+100)-50;
+    const by = (i*150+cameraY*.4)%(H+100)-50;
 
     ctx.beginPath();
-
-    ctx.arc(bx, by, 25, 0, Math.PI*2);
-    ctx.arc(bx+25, by+5, 20, 0, Math.PI*2);
-    ctx.arc(bx-25, by+5, 18, 0, Math.PI*2);
-
+    ctx.arc(bx,by,25,0,Math.PI*2);
+    ctx.arc(bx+25,by+5,20,0,Math.PI*2);
+    ctx.arc(bx-25,by+5,18,0,Math.PI*2);
     ctx.fill();
   }
 }
@@ -560,9 +1309,7 @@ let touchDir;
 let loopRunning = false;
 let animId = null;
 
-// Фиксированная частота физики
-
-const STEP = 1000 / 60;
+const STEP = 1000/60;
 
 let lastTime = 0;
 let accumulator = 0;
@@ -571,30 +1318,28 @@ let accumulator = 0;
 
 function init() {
   player = {
-    x: W/2 - 25,
-    y: H - 150,
+    x: W/2-25,
+    y: H-150,
     w: 50,
     h: 50,
     vx: 0,
     vy: -12
   };
 
-  platforms = [
-    {
-      x: player.x,
-      y: player.y + player.h,
-      w: 70,
-      h: 16
-    }
-  ];
+  platforms = [{
+    x: player.x,
+    y: player.y+player.h,
+    w: 70,
+    h: 16
+  }];
 
-  let lastY = player.y + player.h;
+  let lastY = player.y+player.h;
 
-  for (let i = 0; i < 9; i++) {
-    lastY -= 60 + Math.random() * 30;
+  for (let i=0;i<9;i++) {
+    lastY -= 60+Math.random()*30;
 
     platforms.push({
-      x: Math.random() * (W - 70),
+      x: Math.random()*(W-70),
       y: lastY,
       w: 70,
       h: 16
@@ -605,11 +1350,7 @@ function init() {
   cameraY = 0;
   gameOver = false;
 
-  keys = {
-    left: false,
-    right: false
-  };
-
+  keys = { left:false, right:false };
   touchDir = 0;
 
   updateRecordDisplay();
@@ -617,38 +1358,24 @@ function init() {
 
 // ============ УПРАВЛЕНИЕ ============
 
-document.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft' || e.key === 'a') {
-    keys.left = true;
-  }
+document.addEventListener('keydown',e => {
+  if (e.key==='ArrowLeft'||e.key==='a') keys.left = true;
+  if (e.key==='ArrowRight'||e.key==='d') keys.right = true;
 
-  if (e.key === 'ArrowRight' || e.key === 'd') {
-    keys.right = true;
-  }
-
-  if (e.key === ' ' && gameOver) {
-    restartGame();
-  }
+  if (e.key===' '&&gameOver) restartGame();
 });
 
-document.addEventListener('keyup', e => {
-  if (e.key === 'ArrowLeft' || e.key === 'a') {
-    keys.left = false;
-  }
-
-  if (e.key === 'ArrowRight' || e.key === 'd') {
-    keys.right = false;
-  }
+document.addEventListener('keyup',e => {
+  if (e.key==='ArrowLeft'||e.key==='a') keys.left = false;
+  if (e.key==='ArrowRight'||e.key==='d') keys.right = false;
 });
 
 function handleTouch(clientX) {
   const rect = canvas.getBoundingClientRect();
-
-  touchDir =
-    clientX < rect.left + rect.width / 2 ? -1 : 1;
+  touchDir = clientX<rect.left+rect.width/2 ? -1 : 1;
 }
 
-canvas.addEventListener('touchstart', e => {
+canvas.addEventListener('touchstart',e => {
   e.preventDefault();
 
   if (gameOver) {
@@ -657,140 +1384,99 @@ canvas.addEventListener('touchstart', e => {
   }
 
   handleTouch(e.touches[0].clientX);
-}, { passive: false });
+},{passive:false});
 
-canvas.addEventListener('touchmove', e => {
+canvas.addEventListener('touchmove',e => {
   e.preventDefault();
   handleTouch(e.touches[0].clientX);
-}, { passive: false });
+},{passive:false});
 
-canvas.addEventListener('touchend', e => {
+canvas.addEventListener('touchend',e => {
   e.preventDefault();
   touchDir = 0;
-}, { passive: false });
+},{passive:false});
 
-canvas.addEventListener('touchcancel', e => {
+canvas.addEventListener('touchcancel',e => {
   e.preventDefault();
   touchDir = 0;
-}, { passive: false });
+},{passive:false});
 
-canvas.addEventListener('mousedown', e => {
+canvas.addEventListener('mousedown',e => {
   if (gameOver) {
     restartGame();
     return;
   }
-
   handleTouch(e.clientX);
 });
 
-canvas.addEventListener('mouseup', () => {
-  touchDir = 0;
-});
-
-canvas.addEventListener('mouseleave', () => {
-  touchDir = 0;
-});
+canvas.addEventListener('mouseup',() => touchDir=0);
+canvas.addEventListener('mouseleave',() => touchDir=0);
 
 // ============ ЛОГИКА ИГРЫ ============
 
 function update() {
   if (gameOver) return;
 
-  // Движение
-
-  if (keys.left || touchDir === -1) {
+  if (keys.left||touchDir===-1) {
     player.vx = -6;
-  } else if (keys.right || touchDir === 1) {
+  } else if (keys.right||touchDir===1) {
     player.vx = 6;
   } else {
-    player.vx *= 0.85;
+    player.vx *= .85;
   }
 
   player.x += player.vx;
 
-  // Переход через края
+  if (player.x+player.w<0) player.x = W;
+  if (player.x>W) player.x = -player.w;
 
-  if (player.x + player.w < 0) {
-    player.x = W;
-  }
-
-  if (player.x > W) {
-    player.x = -player.w;
-  }
-
-  // Гравитация
-
-  player.vy += 0.5;
+  player.vy += .5;
   player.y += player.vy;
 
-  // Прыжки от платформ
-
-  if (player.vy > 0) {
+  if (player.vy>0) {
     for (const p of platforms) {
-      const plBottom = player.y + player.h;
+      const plBottom = player.y+player.h;
 
       if (
-        player.x + player.w > p.x + 5 &&
-        player.x < p.x + p.w - 5 &&
-        plBottom >= p.y - 5 &&
-        plBottom <= p.y + p.h + 10
+        player.x+player.w>p.x+5 &&
+        player.x<p.x+p.w-5 &&
+        plBottom>=p.y-5 &&
+        plBottom<=p.y+p.h+10
       ) {
         player.vy = -12;
-        player.y = p.y - player.h;
-
+        player.y = p.y-player.h;
         playJumpSound();
         break;
       }
     }
   }
 
-  // Камера
+  const wantCam = player.y-H*.45;
 
-  const wantCam = player.y - H * 0.45;
+  if (wantCam<cameraY) cameraY = wantCam;
 
-  if (wantCam < cameraY) {
-    cameraY = wantCam;
-  }
-
-  // Счёт
-
-  score = Math.max(
-    score,
-    Math.floor(-cameraY / 10)
-  );
-
+  score = Math.max(score,Math.floor(-cameraY/10));
   updateRecordDisplay();
 
-  // Удаление старых платформ
+  platforms = platforms.filter(p => (p.y-cameraY)<H+50);
 
-  platforms = platforms.filter(p => {
-    return (p.y - cameraY) < H + 50;
-  });
-
-  // Генерация новых платформ
-
-  while (platforms.length < 12) {
+  while (platforms.length<12) {
     let topY = Infinity;
 
     for (const p of platforms) {
-      if (p.y < topY) {
-        topY = p.y;
-      }
+      if (p.y<topY) topY = p.y;
     }
 
     platforms.push({
-      x: Math.random() * (W - 70),
-      y: topY - 70 - Math.random() * 30,
+      x: Math.random()*(W-70),
+      y: topY-70-Math.random()*30,
       w: 70,
       h: 16
     });
   }
 
-  // Проигрыш
-
-  if (player.y - cameraY > H + 80) {
+  if (player.y-cameraY>H+80) {
     gameOver = true;
-
     saveRecord();
 
     touchDir = 0;
@@ -802,7 +1488,7 @@ function update() {
 // ============ ОТРИСОВКА ============
 
 function draw() {
-  ctx.clearRect(0, 0, W, H);
+  ctx.clearRect(0,0,W,H);
 
   drawBackground();
 
@@ -811,60 +1497,34 @@ function draw() {
   }
 
   drawKitty(
+    ctx,
     player.x,
-    player.y - cameraY,
+    player.y-cameraY,
     player.w,
-    player.h
+    player.h,
+    look
   );
-
-  // Экран проигрыша
 
   if (gameOver) {
     const dark = document.body.classList.contains('dark');
 
     ctx.fillStyle = dark
-      ? 'rgba(40,25,55,0.95)'
-      : 'rgba(255,255,255,0.9)';
+      ? 'rgba(40,25,55,.95)'
+      : 'rgba(255,255,255,.9)';
 
-    ctx.fillRect(
-      0,
-      H/2 - 95,
-      W,
-      190
-    );
+    ctx.fillRect(0,H/2-95,W,190);
 
     ctx.fillStyle = dark ? '#ff9de2' : '#d63384';
     ctx.textAlign = 'center';
-
     ctx.font = 'bold 36px "Comic Sans MS", cursive';
-
-    ctx.fillText(
-      'Game Over 🎀',
-      W/2,
-      H/2 - 45
-    );
+    ctx.fillText('Game Over 🎀',W/2,H/2-45);
 
     ctx.font = '20px "Comic Sans MS", cursive';
-
-    ctx.fillText(
-      'Счёт: ' + score,
-      W/2,
-      H/2
-    );
-
-    ctx.fillText(
-      '🏆 Рекорд: ' + bestScore,
-      W/2,
-      H/2 + 35
-    );
+    ctx.fillText('Счёт: '+score,W/2,H/2);
+    ctx.fillText('🏆 Рекорд: '+bestScore,W/2,H/2+35);
 
     ctx.font = '16px "Comic Sans MS", cursive';
-
-    ctx.fillText(
-      'Тапни чтобы играть снова',
-      W/2,
-      H/2 + 70
-    );
+    ctx.fillText('Тапни чтобы играть снова',W/2,H/2+70);
   }
 }
 
@@ -873,35 +1533,28 @@ function draw() {
 function loop(timestamp) {
   if (!loopRunning) return;
 
-  if (lastTime === 0) {
-    lastTime = timestamp;
-  }
+  if (lastTime===0) lastTime = timestamp;
 
-  let delta = timestamp - lastTime;
-  delta = Math.min(delta, 100);
+  let delta = timestamp-lastTime;
+  delta = Math.min(delta,100);
 
   lastTime = timestamp;
   accumulator += delta;
 
-  while (accumulator >= STEP) {
+  while (accumulator>=STEP) {
     update();
     accumulator -= STEP;
   }
 
   draw();
-
   animId = requestAnimationFrame(loop);
 }
-
-// ============ ЗАПУСК ============
 
 function startLoop() {
   if (!loopRunning) {
     loopRunning = true;
-
     lastTime = 0;
     accumulator = 0;
-
     animId = requestAnimationFrame(loop);
   }
 }
@@ -909,25 +1562,21 @@ function startLoop() {
 // ============ ПЕРЕЗАПУСК ============
 
 function restartGame() {
-  if (animId !== null) {
-    cancelAnimationFrame(animId);
-  }
+  if (animId!==null) cancelAnimationFrame(animId);
 
   loopRunning = false;
   animId = null;
-
   lastTime = 0;
   accumulator = 0;
 
   init();
-
   startMusic();
   startLoop();
 }
 
 // ============ СТАРТОВОЕ МЕНЮ ============
 
-startBtn.addEventListener('click', () => {
+startBtn.addEventListener('click',() => {
   startOverlay.style.display = 'none';
 
   resize();
@@ -937,12 +1586,14 @@ startBtn.addEventListener('click', () => {
   startLoop();
 });
 
-// Первоначальная настройка
+// ============ СТАРТ ============
 
+putLookIntoInputs(look);
+updateMusicButton();
 resize();
 updateRecordDisplay();
+previewLook();
 
 </script>
-
 </body>
 </html>
